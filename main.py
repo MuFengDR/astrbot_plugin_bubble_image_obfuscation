@@ -186,7 +186,7 @@ class BubbleImageObfuscation(Star):
             return
 
         if self.decrypt_send_mode == DECRYPT_SEND_DISABLED:
-            yield event.plain_result("解混淆功能已关闭：当前配置为不发送。")
+            yield event.plain_result("解混淆功能已关闭")
             return
         async for result in self._handle(event, encrypt=False):
             yield result
@@ -196,7 +196,7 @@ class BubbleImageObfuscation(Star):
         action = "混淆" if encrypt else "解混淆"
 
         if image_segment is None:
-            yield event.plain_result(f"请把图片和 /{action} 发在同一条消息里。")
+            yield event.plain_result(f"请把图片和 {action} 发在同一条消息里。")
             return
 
         output_path: Path | None = None
@@ -226,7 +226,7 @@ class BubbleImageObfuscation(Star):
                 try:
                     output_path.unlink()
                 except OSError as exc:
-                    logger.warning(f"清理泡泡图片临时文件失败: {output_path} ({exc})")
+                    logger.warning(f"清理图片临时文件失败: {output_path} ({exc})")
 
     async def _send_result(
         self,
@@ -273,13 +273,13 @@ class BubbleImageObfuscation(Star):
             event.get_group_id(),
             message_chain,
         ):
-            yield event.plain_result("已私聊发送解混淆图片。")
+            yield event.plain_result("已私聊发送图片。")
             return
 
         try:
             sent = await self.context.send_message(private_session, message_chain)
         except Exception as exc:
-            logger.error(f"泡泡图片解混淆私聊发送失败: {exc}", exc_info=True)
+            logger.error(f"私聊发送失败: {exc}", exc_info=True)
             yield event.plain_result(f"私聊发送失败：{self._format_send_error(exc)}")
             return
 
@@ -317,7 +317,7 @@ class BubbleImageObfuscation(Star):
             )
         except Exception as exc:
             logger.warning(
-                f"泡泡图片解混淆 OneBot 临时会话发送失败: {exc}",
+                f"泡泡图片解混淆临时会话发送失败: {exc}",
                 exc_info=True,
             )
             return False
