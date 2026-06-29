@@ -1,0 +1,25 @@
+{
+  "decrypt_send_mode": {
+    "type": "string",
+    "description": "解混淆图片发送方式",
+    "hint": "direct=直接发送到当前会话；disabled=关闭解混淆图片发送；private=群聊中私聊发送给命令用户，私聊中仍直接发送。",
+    "options": [
+      "direct",
+      "disabled",
+      "private"
+    ],
+    "default": "direct"
+  },
+  "user_whitelist": {
+    "type": "list",
+    "description": "用户白名单",
+    "hint": "填写允许使用插件的用户 ID。白名单不为空时优先判断白名单，不在白名单的用户无法使用插件。",
+    "default": []
+  },
+  "user_blacklist": {
+    "type": "list",
+    "description": "用户黑名单",
+    "hint": "填写禁止使用插件的用户 ID。仅当白名单为空时生效；命中黑名单时插件静默不回复。",
+    "default": []
+  }
+}

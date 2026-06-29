@@ -1,0 +1,6 @@
+name: astrbot_plugin_bubble_image_obfuscation
+display_name: 泡泡图片混淆🫧
+version: 0.1.0
+description: 基于 Gilbert 曲线的图片混淆与解混淆插件
+author: MuFengDR
+main: main.py
